@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0b0e">
+  <title>Evil's Doom</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./bootstrap.mjs"></script>
+</head>
+<body>
+  <main class="player" aria-label="Evil's Doom game player">
+    <header class="toolbar">
+      <a class="brand" href="./" aria-label="Evil's Doom home">EVIL'S DOOM</a>
+      <div class="toolbar-actions"><a class="account-link" href="https://github.com/rkj-games/evils-doom-play/issues">Rights &amp; takedown</a>
+      </div>
+    </header>
+    <p id="recovery-status" class="recovery-status" role="status" aria-live="polite"></p>
+    <section class="stage" aria-label="Game screen">
+      <div class="screen-frame">
+        <canvas id="screen" width="640" height="512" aria-label="Evil's Doom game screen" tabindex="0"></canvas>
+        <div id="loading" class="status" role="status" aria-live="polite">Loading Evil’s Doom…</div>
+        <div id="error" class="status error" role="alert" hidden></div>
+        <div id="local-setup" class="setup-overlay" hidden>
+          <div class="setup-card">
+            <h1>Evil’s Doom</h1><p>Unofficial player · Original game © Olympia Entertainment Group</p>
+            <p>Select your local <em>Evil’s Doom</em> installation folder (WHDLoad v1.8 <code>data/</code> or Meynaf v1.9 HD) or a single <code>.lha</code> archive. Game files and saves stay in this browser.</p>
+            <p id="local-status" class="setup-muted">Waiting for game files…</p>
+            <div class="setup-actions">
+              <label class="setup-button primary">Choose Game Folder
+                <input type="file" id="dir-input" webkitdirectory directory multiple>
+              </label>
+              <label class="setup-button">Choose .lha Archive
+                <input type="file" id="lha-input" accept=".lha,.lzh">
+              </label>
+              <button class="setup-button primary" id="local-start-btn" type="button" hidden>Start Game</button>
+              <button class="setup-button" id="local-clear-btn" type="button" hidden>Forget Stored Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="touch-controls" role="group" aria-label="Touch controls" hidden>
+      <div class="touch-row">
+        <button type="button" data-back>Back</button>
+        <button type="button" data-secondary aria-pressed="false">Right-click next tap</button>
+        <div class="touch-row" data-town hidden>
+          <button type="button" data-key="ArrowUp" aria-label="Scroll up">▲</button>
+          <button type="button" data-key="ArrowDown" aria-label="Scroll down">▼</button>
+        </div>
+        <div class="touch-row" data-shop hidden>
+          <button type="button" data-key="Tab">Shop tab</button>
+          <button type="button" data-key="Enter">Select</button>
+        </div>
+        <div class="touch-row" data-dungeon hidden>
+          <button type="button" data-key="KeyY" aria-label="Yes (Y)">Y</button>
+          <button type="button" data-key="KeyN" aria-label="No (N)">N</button>
+          <button type="button" data-key="Enter">Enter</button>
+        </div>
+      </div>
+      <div class="touch-movement" data-dungeon role="group" aria-label="Dungeon movement" hidden>
+        <button type="button" data-key="ArrowLeft">Turn left</button>
+        <button type="button" data-key="ArrowUp">Forward</button>
+        <button type="button" data-key="ArrowRight">Turn right</button>
+        <button type="button" data-key="KeyA">Step left</button>
+        <button type="button" data-key="ArrowDown">Step back</button>
+        <button type="button" data-key="KeyD">Step right</button>
+      </div>
+      <div class="touch-row" data-name hidden>
+        <input type="text" aria-label="Type a save name" placeholder="Type a save name" enterkeyhint="done"
+          autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" data-key="Backspace">Backspace</button>
+        <button type="button" data-key="Enter">Enter</button>
+      </div>
+    </div>
+    <footer class="footer">
+      <span class="desktop-hint">Pointer and keyboard</span>
+      <span class="touch-hint">Tap screen to interact</span>
+      <span id="save-status" role="status" aria-live="polite"></span>
+    </footer>
+  </main>
+</body>
+</html>
