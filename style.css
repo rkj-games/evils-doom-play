@@ -334,3 +334,11 @@ body {
   .touch-movement, #touch-controls > .touch-row { flex-basis: 100%; }
   .touch-movement { max-width: 24rem; }
 }
+
+/* The installation form can use the portrait stage before the 4:3 game starts. */
+@media (orientation: portrait) {
+  .screen-frame:has(#local-setup:not([hidden])) {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
