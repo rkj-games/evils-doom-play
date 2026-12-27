@@ -403,6 +403,7 @@ function launchGame(mountArg) {
   el.loading.hidden = true;
   el.localSetup.hidden = true;
   ready = true;
+  window.dispatchEvent(new Event('game-started'));
   touchControls.setMode(runtime._ed_web_touch_mode?.() ?? -1);
 
   fitStage();
